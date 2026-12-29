@@ -1,0 +1,108 @@
+{
+  "smooth_mirror": {
+    "about": "Continuous mirror-selfie feel. Soft crossfades, warm grade.",
+    "transition": "crossfade",
+    "transition_duration": 0.5,
+    "effects": [],
+    "grade": "warm_golden",
+    "stickers": []
+  },
+  "beat_zoom": {
+    "about": "Zoom-in transition on every cut, vivid grade, sparkle sticker.",
+    "transition": "zoom_in",
+    "transition_duration": 0.35,
+    "effects": [
+      "zoom_punch"
+    ],
+    "grade": "vivid",
+    "stickers": [
+      {
+        "name": "sparkle",
+        "x": 520,
+        "y": 90,
+        "scale": 150,
+        "from": 0.0,
+        "to": 3.0
+      }
+    ]
+  },
+  "flash_cut": {
+    "about": "White-flash cuts, clean bright grade. Outfit-change reels.",
+    "transition": "fade_white",
+    "transition_duration": 0.3,
+    "effects": [],
+    "grade": "clean_bright",
+    "stickers": [
+      {
+        "name": "new_look_badge",
+        "x": 140,
+        "y": 980,
+        "scale": 440,
+        "from": 0.0,
+        "to": 2.5
+      }
+    ]
+  },
+  "slide_show": {
+    "about": "Slide transitions, soft glow. Photo-set style reels.",
+    "transition": "slide_left",
+    "transition_duration": 0.45,
+    "effects": [],
+    "grade": "soft_glow",
+    "stickers": []
+  },
+  "glitch_beat": {
+    "about": "Pixelize transitions with a glitch hit. Dance/beat reels.",
+    "transition": "pixelize",
+    "transition_duration": 0.3,
+    "effects": [
+      "glitch"
+    ],
+    "grade": "vivid",
+    "stickers": []
+  },
+  "circle_reveal": {
+    "about": "Circle-open reveal between looks, warm grade, heart sticker.",
+    "transition": "circle_open",
+    "transition_duration": 0.5,
+    "effects": [],
+    "grade": "warm_golden",
+    "stickers": [
+      {
+        "name": "heart",
+        "x": 540,
+        "y": 1020,
+        "scale": 140,
+        "from": 0.0,
+        "to": 4.0
+      }
+    ]
+  },
+  "slow_glam": {
+    "about": "Slow crossfades, moody grade, vignette. Saree/glam walks.",
+    "transition": "crossfade",
+    "transition_duration": 0.7,
+    "effects": [
+      "vignette"
+    ],
+    "grade": "moody",
+    "stickers": []
+  },
+  "follow_cta": {
+    "about": "Smooth cuts with follow button + arrow at the end.",
+    "transition": "smooth_left",
+    "transition_duration": 0.4,
+    "effects": [],
+    "grade": "clean_bright",
+    "stickers": [
+      {
+        "name": "follow_button",
+        "x": 150,
+        "y": 1050,
+        "scale": 420,
+        "from": -3.0,
+        "to": 0.0
+      }
+    ]
+  }
+}

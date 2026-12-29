@@ -1,0 +1,14 @@
+"""Nova Edit Kit — our own CapCut-style editing repo.
+
+    from nova_edit import apply_template, build_stickers, TEMPLATES
+    apply_template(["clip1.mp4", "clip2.mp4"], "beat_zoom", "reel.mp4",
+                   audio_from="reference.mp4", target_duration=17.766667)
+"""
+from .presets import (TRANSITIONS, GRADES, EFFECTS, effect_chain,
+                      adjust_chain, grade_with_intensity)
+from .stickers import STICKERS, build_all as build_stickers
+from .templates import TEMPLATES, apply_template, save_templates_json
+
+__all__ = ["TRANSITIONS", "GRADES", "EFFECTS", "effect_chain",
+           "adjust_chain", "grade_with_intensity", "STICKERS",
+           "build_stickers", "TEMPLATES", "apply_template", "save_templates_json"]
