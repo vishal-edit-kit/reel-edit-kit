@@ -2,6 +2,17 @@
 
 Har upgrade yahan date ke saath likha jayega, taaki repo ka badhna dikhe.
 
+## 2026-12-29 — v1.3
+- 3 naye colour grades: teal_orange, pastel_dream, film_cinematic.
+- 4 naye effects: speed_ramp, freeze_end, retro_vhs, chroma_green.
+- 2 naye templates: vhs_retro, cinematic_walk (demo test pass).
+- Repo GitHub par live: github.com/vishal-edit-kit/reel-edit-kit.
+- Kul 93 presets, duplicate guard pass.
+
+## 2026-12-29 — v1.2
+- Filter intensity slider (0-100) aur adjustment sliders jode.
+- Repo editing-only rakha gaya.
+
 ## 2026-12-29 — v1.1
 - ZSky video generation joda (`nova_edit/generate.py`): text-to-video,
   image animate, status check, end-card cutter.

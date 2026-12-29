@@ -53,6 +53,16 @@ TEMPLATES = {
         "transition": "crossfade", "transition_duration": 0.7,
         "effects": ["vignette"], "grade": "moody", "stickers": [],
     },
+    "vhs_retro": {
+        "about": "Retro VHS look, pixelize cuts. Nostalgia/trending retro reels.",
+        "transition": "pixelize", "transition_duration": 0.3,
+        "effects": ["retro_vhs"], "grade": "pastel_dream", "stickers": [],
+    },
+    "cinematic_walk": {
+        "about": "Film grade, slow crossfades, vignette. Cinematic walk reels.",
+        "transition": "crossfade", "transition_duration": 0.6,
+        "effects": ["vignette"], "grade": "film_cinematic", "stickers": [],
+    },
     "follow_cta": {
         "about": "Smooth cuts with follow button + arrow at the end.",
         "transition": "smooth_left", "transition_duration": 0.4,

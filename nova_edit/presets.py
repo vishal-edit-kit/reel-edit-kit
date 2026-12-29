@@ -32,6 +32,9 @@ GRADES = {
     "bw": "hue=s=0,eq=contrast=1.1",
     "vivid": "eq=saturation=1.35:contrast=1.08",
     "soft_glow": "eq=saturation=1.05:brightness=0.04:contrast=0.97",
+    "teal_orange": "colorbalance=rs=0.10:gs=-0.02:bs=-0.12:rh=0.06:bh=-0.10,eq=saturation=1.12:contrast=1.06",
+    "pastel_dream": "eq=saturation=0.82:brightness=0.05:contrast=0.94,colorbalance=rs=0.05:bs=0.04",
+    "film_cinematic": "curves=all='0/0.04 0.25/0.22 0.75/0.78 1/0.96',eq=saturation=0.92:contrast=1.08",
 }
 
 
@@ -57,6 +60,10 @@ def effect_chain(name: str, duration: float = 2.0) -> str:
         "sharpen": "unsharp=5:5:1.0:5:5:0.0",
         "film_grain": "noise=alls=12:allf=t",
         "blur_bg": "boxblur=lr=8",
+        "speed_ramp": "setpts='PTS*(1.6-1.2*min(t/2,1))',fps=30",
+        "freeze_end": "tpad=stop_mode=clone:stop_duration=1",
+        "retro_vhs": "rgbashift=rh=4:bh=-4,noise=alls=18:allf=t,eq=saturation=0.85:contrast=1.05",
+        "chroma_green": "chromakey=0x00FF00:0.10:0.05",
     }
     if name == "blur_to_sharp":
         # needs filter_complex, not a plain chain; handled in templates.apply
@@ -68,7 +75,8 @@ def effect_chain(name: str, duration: float = 2.0) -> str:
 
 EFFECTS = ["white_flash", "black_fade_in", "zoom_punch", "zoom_out", "slow_motion",
            "fast_motion", "glitch", "shake", "glitch_shake", "reverse", "mirror",
-           "vignette", "sharpen", "film_grain", "blur_bg", "blur_to_sharp"]
+           "vignette", "sharpen", "film_grain", "blur_bg", "blur_to_sharp",
+           "speed_ramp", "freeze_end", "retro_vhs", "chroma_green"]
 
 
 def adjust_chain(brightness=0, contrast=0, saturation=0, temperature=0,
