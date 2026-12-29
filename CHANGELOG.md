@@ -2,6 +2,13 @@
 
 Har upgrade yahan date ke saath likha jayega, taaki repo ka badhna dikhe.
 
+## 2026-12-29 — v1.4
+- `assemble_reference_copy()` joda: 5-second generated clips ko reference
+  reel jaisi editing me jodna — per-clip trim/slow, har jod par alag
+  transition (chhota crossfade/blur), grade intensity, fade-in, reference
+  audio aur exact duration. Cuts movement ke beech chhupane ke liye.
+- Pehla istemal: 29 Dec ki evening + night Pooja reels (ZSky clips).
+
 ## 2026-12-29 — v1.3
 - 3 naye colour grades: teal_orange, pastel_dream, film_cinematic.
 - 4 naye effects: speed_ramp, freeze_end, retro_vhs, chroma_green.

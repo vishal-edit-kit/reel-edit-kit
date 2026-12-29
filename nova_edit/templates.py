@@ -164,3 +164,80 @@ def save_templates_json() -> Path:
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(TEMPLATES, indent=2))
     return p
+
+
+def assemble_reference_copy(segments: list[dict], joins: list[dict],
+                            output: str, audio_from: str,
+                            target_duration: float,
+                            grade: str = "warm_golden",
+                            grade_intensity: float = 40,
+                            fade_in: float = 0.0) -> str:
+    """Assemble generated clips into an exact reference-copy reel.
+
+    Built for 5-second generated clips whose joins must stay invisible:
+    each segment is trimmed (and optionally slowed a touch) so its end
+    pose flows into the next clip's start pose, and joins are short
+    crossfades placed mid-movement, exactly where the reference cuts.
+
+    segments: [{"file": path, "start": s, "end": s, "slow": factor}]
+        slow > 1 stretches the segment (1.1 = 10% slower); default 1.
+    joins: [{"transition": name, "duration": s}] — one per gap between
+        segments; transition names come from presets.TRANSITIONS.
+        The join starts where the previous segment's visible span ends,
+        so segment lengths must include the overlap:
+        visible_total = sum(segment lengths) - sum(join durations).
+    audio_from: reference video whose audio is embedded full length.
+    target_duration: exact output duration in seconds.
+    fade_in: seconds of fade-from-black at the very start (0 = none).
+    Output is always 720x1280 H.264 Main yuv420p + AAC, faststart.
+    """
+    if len(joins) != len(segments) - 1:
+        raise ValueError("need exactly one join per gap between segments")
+    lengths = []
+    for s in segments:
+        lengths.append((s["end"] - s["start"]) * s.get("slow", 1.0))
+    total = sum(lengths) - sum(j["duration"] for j in joins)
+    if abs(total - target_duration) > 0.05:
+        raise ValueError(
+            f"segments give {total:.3f}s, target is {target_duration}s; "
+            "adjust trims/slow so lengths minus joins hit the target")
+
+    inputs: list[str] = []
+    for s in segments:
+        inputs += ["-i", s["file"]]
+    audio_idx = len(segments)
+    inputs += ["-i", audio_from]
+
+    fc = []
+    for i, s in enumerate(segments):
+        slow = s.get("slow", 1.0)
+        chain = [f"trim=start={s['start']}:end={s['end']}",
+                 "setpts=PTS-STARTPTS"]
+        if slow != 1.0:
+            chain.append(f"setpts={slow:.4f}*PTS")
+        chain += ["fps=30", "format=yuv420p"]
+        fc.append(f"[{i}:v]{','.join(chain)}[c{i}]")
+        fc.append(grade_with_intensity(grade, grade_intensity)
+                  .format(src=f"c{i}", dst=f"v{i}"))
+    cur, offset = "v0", lengths[0] - joins[0]["duration"]
+    for i in range(1, len(segments)):
+        j = joins[i - 1]
+        fc.append(f"[{cur}][v{i}]xfade=transition={TRANSITIONS[j['transition']]}"
+                  f":duration={j['duration']}:offset={offset:.3f}[x{i}]")
+        cur = f"x{i}"
+        if i < len(joins):
+            offset += lengths[i] - joins[i]["duration"]
+    if fade_in:
+        fc.append(f"[{cur}]fade=t=in:st=0:d={fade_in}:color=black[vout]")
+        cur = "vout"
+
+    cmd = ["ffmpeg", "-y", "-v", "error", *inputs,
+           "-filter_complex", ";".join(fc),
+           "-map", f"[{cur}]", "-map", f"{audio_idx}:a",
+           "-c:a", "aac", "-b:a", "160k",
+           "-t", f"{target_duration:.3f}",
+           "-r", "30", "-c:v", "libx264", "-profile:v", "main",
+           "-pix_fmt", "yuv420p", "-crf", "19", "-preset", "medium",
+           "-movflags", "+faststart", output]
+    subprocess.run(cmd, check=True)
+    return output
