@@ -12,9 +12,10 @@ Created and maintained by **Vishal**.
 - **40 transitions** — crossfade, fade to black/white, wipe, slide, circle
   open/close, radial, dissolve, pixelize, slice, blur wipe, squeeze, zoom,
   wind, smooth moves and more
-- **20 effects** — white flash, zoom punch, zoom out, slow/fast motion,
+- **22 effects** — white flash, zoom punch, zoom out, slow/fast motion,
   speed ramp, freeze frame, glitch, shake, reverse, mirror, vignette,
-  sharpen, film grain, blur-to-sharp, retro VHS, green-screen chroma key
+  sharpen, film grain, blur-to-sharp, retro VHS, green-screen chroma key,
+  motion blur, B&W-to-colour reveal
 - **11 colour grades** — warm golden, clean bright, moody, vintage, black &
   white, vivid, soft glow, teal & orange, pastel dream, film cinematic
 - **Filter intensity slider (0–100)** — apply any grade at half strength,
@@ -23,9 +24,9 @@ Created and maintained by **Vishal**.
   temperature, sharpness, vignette, fade
 - **12 ready stickers** — transparent PNGs: heart, star, sparkle, arrow,
   follow/like/share buttons, NEW LOOK and TRENDING badges, music note, crown
-- **10 reel templates** — smooth_mirror, beat_zoom, flash_cut, slide_show,
+- **11 reel templates** — smooth_mirror, beat_zoom, flash_cut, slide_show,
   glitch_beat, circle_reveal, slow_glam, vhs_retro, cinematic_walk,
-  follow_cta. Each template presets
+  year_recap, follow_cta. Each template presets
   the transition, effects, grade and sticker timing
 - **Exact-duration output** — match a reference reel second-for-second,
   with its audio embedded

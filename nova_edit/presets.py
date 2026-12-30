@@ -64,6 +64,12 @@ def effect_chain(name: str, duration: float = 2.0) -> str:
         "freeze_end": "tpad=stop_mode=clone:stop_duration=1",
         "retro_vhs": "rgbashift=rh=4:bh=-4,noise=alls=18:allf=t,eq=saturation=0.85:contrast=1.05",
         "chroma_green": "chromakey=0x00FF00:0.10:0.05",
+        # trending fast-edit look: neighbouring frames blended into a
+        # smooth motion trail (velocity/beat edits, Dec 2026)
+        "motion_blur": "tmix=frames=5:weights='1 2 3 2 1'",
+        # B&W-to-colour reveal: saturation ramps 0 -> full over the
+        # first 60% of the clip (New Year transition reels, Dec 2026)
+        "bw_to_color": f"eq=saturation='min(t/{d*0.6:.2f}\\,1)':eval=frame",
     }
     if name == "blur_to_sharp":
         # needs filter_complex, not a plain chain; handled in templates.apply
@@ -76,7 +82,8 @@ def effect_chain(name: str, duration: float = 2.0) -> str:
 EFFECTS = ["white_flash", "black_fade_in", "zoom_punch", "zoom_out", "slow_motion",
            "fast_motion", "glitch", "shake", "glitch_shake", "reverse", "mirror",
            "vignette", "sharpen", "film_grain", "blur_bg", "blur_to_sharp",
-           "speed_ramp", "freeze_end", "retro_vhs", "chroma_green"]
+           "speed_ramp", "freeze_end", "retro_vhs", "chroma_green",
+           "motion_blur", "bw_to_color"]
 
 
 def adjust_chain(brightness=0, contrast=0, saturation=0, temperature=0,

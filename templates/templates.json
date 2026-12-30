@@ -108,6 +108,33 @@
     "grade": "film_cinematic",
     "stickers": []
   },
+  "year_recap": {
+    "about": "Year-recap / New Year transition reel: each clip starts B&W and blooms into colour, zoom-in cuts, warm grade, sparkle + trending badge. Photo-dump / recap style.",
+    "transition": "zoom_in",
+    "transition_duration": 0.4,
+    "effects": [
+      "bw_to_color"
+    ],
+    "grade": "warm_golden",
+    "stickers": [
+      {
+        "name": "sparkle",
+        "x": 540,
+        "y": 90,
+        "scale": 150,
+        "from": 0.0,
+        "to": 3.0
+      },
+      {
+        "name": "trending_badge",
+        "x": 140,
+        "y": 980,
+        "scale": 440,
+        "from": -3.0,
+        "to": 0.0
+      }
+    ]
+  },
   "follow_cta": {
     "about": "Smooth cuts with follow button + arrow at the end.",
     "transition": "smooth_left",

@@ -2,6 +2,15 @@
 
 Har upgrade yahan date ke saath likha jayega, taaki repo ka badhna dikhe.
 
+## 2026-12-30 — v1.5
+- 2 naye effects: motion_blur (velocity/beat edits wala smooth motion
+  trail), bw_to_color (clip B&W se shuru hokar rang me khulta hai —
+  New Year transition style).
+- 1 naya template: year_recap (year-recap/photo-dump reels — har clip
+  B&W se colour, zoom-in cuts, warm grade, sparkle + trending badge).
+- Teeno demo clip par test pass, frame check ke saath.
+- Kul 96 presets, duplicate guard pass.
+
 ## 2026-12-29 — v1.4
 - `assemble_reference_copy()` joda: 5-second generated clips ko reference
   reel jaisi editing me jodna — per-clip trim/slow, har jod par alag
