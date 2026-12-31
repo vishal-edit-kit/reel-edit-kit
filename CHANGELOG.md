@@ -2,6 +2,18 @@
 
 Har upgrade yahan date ke saath likha jayega, taaki repo ka badhna dikhe.
 
+## 2026-12-31 — v1.6
+- 1 naya transition: paper_tear (drawing/story videos wala kagaz-phatna
+  effect — jagged torn edge, fibrous safed kinara, shadow aur curl shade;
+  frame-by-frame numpy render, `nova_edit/paper_tear.py`).
+- Pehla istemal: Roshni story sample v2 (wipe transition ki jagah).
+- 1 naya effect: light_trails (chamakti roshni ki lakeer peeche reh jaati
+  hai — fireworks/light-painting New Year reels wala look).
+- 1 naya grade: midnight_gold (gehre neele shadows, sunehre highlights —
+  New Year night grade, intensity slider ke saath).
+- Dono demo clip par test hue (demo/demo-light-trails.mp4), frame check pass.
+- Kul 99 presets, duplicate guard pass.
+
 ## 2026-12-30 — v1.5
 - 2 naye effects: motion_blur (velocity/beat edits wala smooth motion
   trail), bw_to_color (clip B&W se shuru hokar rang me khulta hai —

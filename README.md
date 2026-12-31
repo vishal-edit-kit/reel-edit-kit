@@ -9,15 +9,17 @@ Created and maintained by **Vishal**.
 
 ## Features
 
-- **40 transitions** — crossfade, fade to black/white, wipe, slide, circle
+- **41 transitions** — crossfade, fade to black/white, wipe, slide, circle
   open/close, radial, dissolve, pixelize, slice, blur wipe, squeeze, zoom,
-  wind, smooth moves and more
-- **22 effects** — white flash, zoom punch, zoom out, slow/fast motion,
+  wind, smooth moves, plus a frame-rendered **paper tear** (jagged torn
+  edge with fibrous rim and shadow, for drawing/story videos)
+- **23 effects** — white flash, zoom punch, zoom out, slow/fast motion,
   speed ramp, freeze frame, glitch, shake, reverse, mirror, vignette,
   sharpen, film grain, blur-to-sharp, retro VHS, green-screen chroma key,
-  motion blur, B&W-to-colour reveal
-- **11 colour grades** — warm golden, clean bright, moody, vintage, black &
-  white, vivid, soft glow, teal & orange, pastel dream, film cinematic
+  motion blur, B&W-to-colour reveal, glowing light trails
+- **12 colour grades** — warm golden, clean bright, moody, vintage, black &
+  white, vivid, soft glow, teal & orange, pastel dream, film cinematic,
+  midnight gold (New Year night look: blue shadows, gold highlights)
 - **Filter intensity slider (0–100)** — apply any grade at half strength,
   quarter strength, or full, just like the slider in CapCut/Premiere
 - **Adjustment sliders (−100 to 100)** — brightness, contrast, saturation,
@@ -64,6 +66,7 @@ profile + AAC, faststart MP4 — ready to post or share.
 ```
 nova_edit/
   presets.py    transitions, effects, grades, sliders
+  paper_tear.py paper-tear transition (frame-rendered, numpy)
   stickers.py   sticker generator (Pillow)
   templates.py  template recipes + apply_template()
 stickers/       generated PNG stickers
@@ -74,7 +77,8 @@ demo/           demo renders
 
 ## Growing the kit
 
-- New transition: one line in `presets.TRANSITIONS`
+- New transition: one line in `presets.TRANSITIONS` (frame-rendered ones
+  like paper tear: own module + `presets.CUSTOM_TRANSITIONS` entry)
 - New effect: one filter chain in `presets.effect_chain`
 - New sticker: one draw function in `stickers.py` + one `STICKERS` entry
 - New template: one recipe in `templates.TEMPLATES`

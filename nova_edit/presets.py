@@ -23,6 +23,11 @@ TRANSITIONS = {
     "horz_open": "horzopen", "horz_close": "horzclose", "rect_crop": "rectcrop",
 }
 
+# Transitions rendered frame by frame in Python, not FFmpeg xfade types.
+# paper_tear: jagged torn-paper edge revealing the next scene, with
+# fibrous edge + shadow (nova_edit/paper_tear.py, paper_tear_composite).
+CUSTOM_TRANSITIONS = ["paper_tear"]
+
 GRADES = {
     "none": "null",
     "warm_golden": "eq=saturation=1.15:contrast=1.05:brightness=0.02,colorbalance=rs=0.08:bs=-0.06",
@@ -35,6 +40,10 @@ GRADES = {
     "teal_orange": "colorbalance=rs=0.10:gs=-0.02:bs=-0.12:rh=0.06:bh=-0.10,eq=saturation=1.12:contrast=1.06",
     "pastel_dream": "eq=saturation=0.82:brightness=0.05:contrast=0.94,colorbalance=rs=0.05:bs=0.04",
     "film_cinematic": "curves=all='0/0.04 0.25/0.22 0.75/0.78 1/0.96',eq=saturation=0.92:contrast=1.08",
+    # New Year night look (fireworks/fire-transition reels, Dec 2026):
+    # deep blue shadows, warm gold highlights. Intensity slider applies
+    # via grade_with_intensity like every grade.
+    "midnight_gold": "colorbalance=rs=-0.06:bs=0.14:rh=0.12:gh=0.04:bh=-0.14,eq=saturation=1.18:contrast=1.10:brightness=-0.02",
 }
 
 
@@ -70,6 +79,9 @@ def effect_chain(name: str, duration: float = 2.0) -> str:
         # B&W-to-colour reveal: saturation ramps 0 -> full over the
         # first 60% of the clip (New Year transition reels, Dec 2026)
         "bw_to_color": f"eq=saturation='min(t/{d*0.6:.2f}\\,1)':eval=frame",
+        # glowing light trails: bright areas linger and streak behind
+        # movement (fireworks / light-painting New Year reels, Dec 2026)
+        "light_trails": "lagfun=decay=0.92,eq=saturation=1.25:contrast=1.05",
     }
     if name == "blur_to_sharp":
         # needs filter_complex, not a plain chain; handled in templates.apply
@@ -83,7 +95,7 @@ EFFECTS = ["white_flash", "black_fade_in", "zoom_punch", "zoom_out", "slow_motio
            "fast_motion", "glitch", "shake", "glitch_shake", "reverse", "mirror",
            "vignette", "sharpen", "film_grain", "blur_bg", "blur_to_sharp",
            "speed_ramp", "freeze_end", "retro_vhs", "chroma_green",
-           "motion_blur", "bw_to_color"]
+           "motion_blur", "bw_to_color", "light_trails"]
 
 
 def adjust_chain(brightness=0, contrast=0, saturation=0, temperature=0,

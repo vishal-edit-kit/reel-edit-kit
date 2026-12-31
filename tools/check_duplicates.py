@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from nova_edit.presets import TRANSITIONS, GRADES, EFFECTS, effect_chain
+from nova_edit.presets import (TRANSITIONS, CUSTOM_TRANSITIONS, GRADES,
+                               EFFECTS, effect_chain)
 from nova_edit.stickers import STICKERS
 from nova_edit.templates import TEMPLATES
 
@@ -15,7 +16,7 @@ from nova_edit.templates import TEMPLATES
 def main() -> int:
     problems = []
     groups = {
-        "transitions": list(TRANSITIONS),
+        "transitions": list(TRANSITIONS) + list(CUSTOM_TRANSITIONS),
         "grades": list(GRADES),
         "effects": list(EFFECTS),
         "stickers": list(STICKERS),
@@ -55,7 +56,8 @@ def main() -> int:
             print(" -", p)
         return 1
     print(f"OK: {total} presets, no duplicates "
-          f"({len(TRANSITIONS)} transitions, {len(EFFECTS)} effects, "
+          f"({len(TRANSITIONS) + len(CUSTOM_TRANSITIONS)} transitions, "
+          f"{len(EFFECTS)} effects, "
           f"{len(GRADES)} grades, {len(STICKERS)} stickers, "
           f"{len(TEMPLATES)} templates)")
     return 0

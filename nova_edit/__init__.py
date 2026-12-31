@@ -4,13 +4,15 @@
     apply_template(["clip1.mp4", "clip2.mp4"], "beat_zoom", "reel.mp4",
                    audio_from="reference.mp4", target_duration=17.766667)
 """
-from .presets import (TRANSITIONS, GRADES, EFFECTS, effect_chain,
-                      adjust_chain, grade_with_intensity)
+from .presets import (TRANSITIONS, CUSTOM_TRANSITIONS, GRADES, EFFECTS,
+                      effect_chain, adjust_chain, grade_with_intensity)
+from .paper_tear import paper_tear_composite
 from .stickers import STICKERS, build_all as build_stickers
 from .templates import (TEMPLATES, apply_template, save_templates_json,
                         assemble_reference_copy)
 
-__all__ = ["TRANSITIONS", "GRADES", "EFFECTS", "effect_chain",
+__all__ = ["TRANSITIONS", "CUSTOM_TRANSITIONS", "paper_tear_composite",
+           "GRADES", "EFFECTS", "effect_chain",
            "adjust_chain", "grade_with_intensity", "STICKERS",
            "build_stickers", "TEMPLATES", "apply_template", "save_templates_json",
            "assemble_reference_copy"]
