@@ -30,6 +30,15 @@ Created and maintained by **Vishal**.
   glitch_beat, circle_reveal, slow_glam, vhs_retro, cinematic_walk,
   year_recap, follow_cta. Each template presets
   the transition, effects, grade and sticker timing
+- **56 caption styles** — word-by-word karaoke highlight, Hormozi-style
+  bold caps, box highlight, pop/bounce, typewriter, underline sweep,
+  gradient/neon, minimal and cinematic/story looks in 7 categories.
+  Audio is transcribed offline with word timestamps (faster-whisper);
+  Hindi speech can be captioned in Devanagari, Hinglish (Roman) or
+  English. Mix mode cycles styles per line; size, line spacing,
+  position and colours are adjustable per render; SRT/ASS export
+  included (`nova_edit/captions.py`, styles in
+  `templates/caption_templates.json`)
 - **Exact-duration output** — match a reference reel second-for-second,
   with its audio embedded
 - **Duplicate guard** — a checker that fails if any preset name or

@@ -2,6 +2,23 @@
 
 Har upgrade yahan date ke saath likha jayega, taaki repo ka badhna dikhe.
 
+## 2026-12-31 — v1.8
+- Naya captions system (`nova_edit/captions.py`): audio se word-level
+  timestamps ke saath offline transcription (faster-whisper), Hindi
+  boli Devanagari / Hinglish (Roman) / English teeno me, spelling
+  hints ke saath.
+- 56 caption styles, 7 categories me — bold viral (Hormozi/Beast
+  style), karaoke, box, minimal, pop/bounce, gradient/neon,
+  cinematic/story. Word-by-word highlight, pop, bounce, typewriter,
+  underline, box, one-word aur gradient animation; Mix mode (har line
+  par style cycle); size/line-spacing/position/colour controls;
+  SRT aur ASS export. Styles `templates/caption_templates.json` me.
+- Demo: demo/demo-captions.mp4 (8 styles, Hindi line par) aur
+  demo/caption-styles-sheet.jpg (sab 56 styles ek saath), frame
+  check pass. Demo media public repo me nahi.
+- Kul 155 presets, duplicate guard pass (caption styles bhi ginne
+  lage hain).
+
 ## 2026-12-31 — v1.6
 - 1 naya transition: paper_tear (drawing/story videos wala kagaz-phatna
   effect — jagged torn edge, fibrous safed kinara, shadow aur curl shade;

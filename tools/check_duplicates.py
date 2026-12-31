@@ -11,6 +11,7 @@ from nova_edit.presets import (TRANSITIONS, CUSTOM_TRANSITIONS, GRADES,
                                EFFECTS, effect_chain)
 from nova_edit.stickers import STICKERS
 from nova_edit.templates import TEMPLATES
+from nova_edit.captions import CAPTION_STYLES
 
 
 def main() -> int:
@@ -21,6 +22,7 @@ def main() -> int:
         "effects": list(EFFECTS),
         "stickers": list(STICKERS),
         "templates": list(TEMPLATES),
+        "caption styles": list(CAPTION_STYLES),
     }
     for label, names in groups.items():
         seen = set()
@@ -41,6 +43,12 @@ def main() -> int:
             problems.append(f"grade {name} duplicates {impl[chain]}")
         impl[chain] = name
     impl = {}
+    for name, st in CAPTION_STYLES.items():
+        key = tuple(sorted((k, str(v)) for k, v in st.items()))
+        if key in impl:
+            problems.append(f"caption style {name} duplicates {impl[key]}")
+        impl[key] = name
+    impl = {}
     for name in EFFECTS:
         if name == "blur_to_sharp":
             continue
@@ -59,7 +67,7 @@ def main() -> int:
           f"({len(TRANSITIONS) + len(CUSTOM_TRANSITIONS)} transitions, "
           f"{len(EFFECTS)} effects, "
           f"{len(GRADES)} grades, {len(STICKERS)} stickers, "
-          f"{len(TEMPLATES)} templates)")
+          f"{len(TEMPLATES)} templates, {len(CAPTION_STYLES)} caption styles)")
     return 0
 
 
