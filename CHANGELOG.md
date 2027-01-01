@@ -2,6 +2,18 @@
 
 Har upgrade yahan date ke saath likha jayega, taaki repo ka badhna dikhe.
 
+## 2027-01-01 — v1.9
+- 2 naye effects: muted_to_bright ("2027 I Am Ready" New Year
+  transition — clip halka/muted khulta hai, phir beat par bright aur
+  vivid ho jata hai; saturation, brightness, contrast teeno ramp),
+  dreamy_halo (soft-focus glow wala dreamy intro/reveal look).
+- 1 naya template: ready_2027 (muted_to_bright + white-flash beat
+  cuts, clean bright grade, sparkle aur trending badge).
+- Demo: demo/demo-ready-2027.mp4 aur demo/demo-dreamy-halo.mp4,
+  frame check pass (saturation 0.47 se 0.77, brightness 0.66 se
+  0.85). Demo media public repo me nahi.
+- Kul 158 presets, duplicate guard pass.
+
 ## 2026-12-31 — v1.8
 - Naya captions system (`nova_edit/captions.py`): audio se word-level
   timestamps ke saath offline transcription (faster-whisper), Hindi

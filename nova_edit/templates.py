@@ -74,6 +74,18 @@ TEMPLATES = {
                      {"name": "trending_badge", "x": 140, "y": 980,
                       "scale": 440, "from": -3.0, "to": 0.0}],
     },
+    "ready_2027": {
+        "about": "\"2027 I Am Ready\" New Year transition: each clip "
+                 "opens dull and muted, then blooms bright and vivid "
+                 "on a quick white-flash beat cut, clean bright grade, "
+                 "sparkle at the start, trending badge at the end.",
+        "transition": "fade_white", "transition_duration": 0.25,
+        "effects": ["muted_to_bright"], "grade": "clean_bright",
+        "stickers": [{"name": "sparkle", "x": 540, "y": 90, "scale": 150,
+                      "from": 0.0, "to": 3.0},
+                     {"name": "trending_badge", "x": 140, "y": 980,
+                      "scale": 440, "from": -3.0, "to": 0.0}],
+    },
     "follow_cta": {
         "about": "Smooth cuts with follow button + arrow at the end.",
         "transition": "smooth_left", "transition_duration": 0.4,

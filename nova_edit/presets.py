@@ -82,6 +82,20 @@ def effect_chain(name: str, duration: float = 2.0) -> str:
         # glowing light trails: bright areas linger and streak behind
         # movement (fireworks / light-painting New Year reels, Dec 2026)
         "light_trails": "lagfun=decay=0.92,eq=saturation=1.25:contrast=1.05",
+        # "2027 I Am Ready" New Year transition: the clip opens dull
+        # and muted (the old year) and blooms bright and vivid on the
+        # beat (the new year). Saturation, brightness and contrast all
+        # ramp over the first 60% of the clip (Jan 2027 trend).
+        "muted_to_bright": (
+            f"eq=saturation='0.45+0.85*min(t/{d*0.6:.2f}\\,1)'"
+            f":brightness='-0.06+0.10*min(t/{d*0.6:.2f}\\,1)'"
+            f":contrast='0.90+0.18*min(t/{d*0.6:.2f}\\,1)':eval=frame"),
+        # dreamy halo-blur intro reveal: soft-focus glow with lifted
+        # brightness and gentle saturation, the dreamy opening look
+        # trending on intro/reveal reels (Jan 2027). Own chain: light
+        # gaussian softening plus a bright, airy grade.
+        "dreamy_halo": ("gblur=sigma=2.2,eq=brightness=0.05:contrast=0.94"
+                        ":saturation=1.12"),
     }
     if name == "blur_to_sharp":
         # needs filter_complex, not a plain chain; handled in templates.apply
@@ -95,7 +109,8 @@ EFFECTS = ["white_flash", "black_fade_in", "zoom_punch", "zoom_out", "slow_motio
            "fast_motion", "glitch", "shake", "glitch_shake", "reverse", "mirror",
            "vignette", "sharpen", "film_grain", "blur_bg", "blur_to_sharp",
            "speed_ramp", "freeze_end", "retro_vhs", "chroma_green",
-           "motion_blur", "bw_to_color", "light_trails"]
+           "motion_blur", "bw_to_color", "light_trails",
+           "muted_to_bright", "dreamy_halo"]
 
 
 def adjust_chain(brightness=0, contrast=0, saturation=0, temperature=0,
