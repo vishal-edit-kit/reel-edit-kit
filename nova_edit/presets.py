@@ -96,6 +96,25 @@ def effect_chain(name: str, duration: float = 2.0) -> str:
         # gaussian softening plus a bright, airy grade.
         "dreamy_halo": ("gblur=sigma=2.2,eq=brightness=0.05:contrast=0.94"
                         ":saturation=1.12"),
+        # "photo inside a photo" infinite-zoom loop (top Reels trend,
+        # 1 Jan 2027): steady exponential zoom into the centre spot
+        # where the next photo sits, so the fall inward never speeds
+        # up or slows down and the loop seam stays invisible. Unlike
+        # zoom_punch (linear, beat hit), the zoom rate is constant.
+        "infinite_zoom": (
+            f"scale=w='trunc(360*pow(1.6\\,min(t/{d}\\,1)))*2'"
+            f":h='trunc(640*pow(1.6\\,min(t/{d}\\,1)))*2':eval=frame,"
+            "crop=720:1280"),
+        # diagonal light-mask sweep (viral transition tutorials,
+        # Dec 2026): a soft feathered band of light travels from the
+        # top-left corner to the bottom-right over the clip, the
+        # reveal/glow pass editors lay over outfit-change cuts.
+        # Frame-rendered per pixel (geq), so it renders slower than
+        # plain chains; assumes 30 fps input (templates set fps=30).
+        "light_sweep": (
+            f"geq=lum='min(255\\,lum(X,Y)+55*max(0\\,"
+            f"1-abs(X+Y-2000*N/({d}*30))/200))'"
+            ":cb='cb(X,Y)':cr='cr(X,Y)',eq=saturation=1.08"),
     }
     if name == "blur_to_sharp":
         # needs filter_complex, not a plain chain; handled in templates.apply
@@ -110,7 +129,8 @@ EFFECTS = ["white_flash", "black_fade_in", "zoom_punch", "zoom_out", "slow_motio
            "vignette", "sharpen", "film_grain", "blur_bg", "blur_to_sharp",
            "speed_ramp", "freeze_end", "retro_vhs", "chroma_green",
            "motion_blur", "bw_to_color", "light_trails",
-           "muted_to_bright", "dreamy_halo"]
+           "muted_to_bright", "dreamy_halo", "infinite_zoom",
+           "light_sweep"]
 
 
 def adjust_chain(brightness=0, contrast=0, saturation=0, temperature=0,

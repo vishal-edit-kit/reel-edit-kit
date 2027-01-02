@@ -13,11 +13,12 @@ Created and maintained by **Vishal**.
   open/close, radial, dissolve, pixelize, slice, blur wipe, squeeze, zoom,
   wind, smooth moves, plus a frame-rendered **paper tear** (jagged torn
   edge with fibrous rim and shadow, for drawing/story videos)
-- **25 effects** — white flash, zoom punch, zoom out, slow/fast motion,
+- **27 effects** — white flash, zoom punch, zoom out, slow/fast motion,
   speed ramp, freeze frame, glitch, shake, reverse, mirror, vignette,
   sharpen, film grain, blur-to-sharp, retro VHS, green-screen chroma key,
   motion blur, B&W-to-colour reveal, glowing light trails,
-  muted-to-bright reveal, dreamy halo glow
+  muted-to-bright reveal, dreamy halo glow, infinite zoom
+  (photo-inside-a-photo loop), diagonal light sweep
 - **12 colour grades** — warm golden, clean bright, moody, vintage, black &
   white, vivid, soft glow, teal & orange, pastel dream, film cinematic,
   midnight gold (New Year night look: blue shadows, gold highlights)
@@ -27,9 +28,9 @@ Created and maintained by **Vishal**.
   temperature, sharpness, vignette, fade
 - **12 ready stickers** — transparent PNGs: heart, star, sparkle, arrow,
   follow/like/share buttons, NEW LOOK and TRENDING badges, music note, crown
-- **12 reel templates** — smooth_mirror, beat_zoom, flash_cut, slide_show,
+- **13 reel templates** — smooth_mirror, beat_zoom, flash_cut, slide_show,
   glitch_beat, circle_reveal, slow_glam, vhs_retro, cinematic_walk,
-  year_recap, ready_2027, follow_cta. Each template presets
+  year_recap, ready_2027, photo_in_photo, follow_cta. Each template presets
   the transition, effects, grade and sticker timing
 - **56 caption styles** — word-by-word karaoke highlight, Hormozi-style
   bold caps, box highlight, pop/bounce, typewriter, underline sweep,

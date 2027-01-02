@@ -86,6 +86,16 @@ TEMPLATES = {
                      {"name": "trending_badge", "x": 140, "y": 980,
                       "scale": 440, "from": -3.0, "to": 0.0}],
     },
+    "photo_in_photo": {
+        "about": "\"Photo inside a photo\" infinite-zoom loop (top "
+                 "Reels trend, Jan 2027): each photo zooms steadily "
+                 "into its centre spot where the next photo sits, "
+                 "soft crossfade into it, clean bright grade. Put "
+                 "the first photo last again for a seamless loop.",
+        "transition": "crossfade", "transition_duration": 0.5,
+        "effects": ["infinite_zoom"], "grade": "clean_bright",
+        "stickers": [],
+    },
     "follow_cta": {
         "about": "Smooth cuts with follow button + arrow at the end.",
         "transition": "smooth_left", "transition_duration": 0.4,

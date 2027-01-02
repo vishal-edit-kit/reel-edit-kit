@@ -2,6 +2,22 @@
 
 Har upgrade yahan date ke saath likha jayega, taaki repo ka badhna dikhe.
 
+## 2027-01-02 — v2.0
+- 2 naye effects: infinite_zoom ("photo inside a photo" loop wala
+  steady exponential zoom — camera centre spot me girta rehta hai,
+  speed constant, loop seam nahi dikhta; 1 Jan 2027 ka top Reels
+  trend), light_sweep (diagonal feathered light-mask band jo
+  top-left se bottom-right travel karti hai — outfit-change reveal
+  tutorials wala look, frame-by-frame geq render).
+- 1 naya template: photo_in_photo (infinite_zoom + soft crossfade,
+  clean bright grade; pehli photo aakhir me phir rakho to seamless
+  loop).
+- Demo: demo/demo-photo-in-photo.mp4 aur demo/demo-light-sweep.mp4,
+  frame check pass (light band early top-left, mid centre, late
+  bottom-right; zoom me centre frame bada hota gaya). Demo media
+  public repo me nahi.
+- Kul 161 presets, duplicate guard pass.
+
 ## 2027-01-01 — v1.9
 - 2 naye effects: muted_to_bright ("2027 I Am Ready" New Year
   transition — clip halka/muted khulta hai, phir beat par bright aur
